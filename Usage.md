@@ -16,20 +16,20 @@ eyre <command> [flags] [args]
 # Commands
 
 ## Global/common flags and arguments
-- `--version`: Print the program version and exit
+- `--version`: _Print the program version and exit_
   - `-V`
-- `--help`: Print the top-level help and exit
+- `--help`: _Print the top-level help and exit_
   - `-h`
-- `--help <command>`: Print help for the given command and exit
+- `--help <command>`: _Print help for the given command and exit_
   - `-h <command>`
-- `--help --type <type>`: Print required and optional values for the given type and exit
+- `--help --type <type>`: _Print required and optional values for the given type and exit_
   - `-h -t <type>`
-- `--list-types`: Lists the credential types supported by `eyre` and exit
-- `--verbose`: Verbose output (for debugging)
+- `--list-types`: _Lists the credential types supported by `eyre` and exit_
+- `--verbose`: _Verbose output (for debugging)_
   - `-v`
-- `--quiet`: Quiet output (none, except for requested info)
+- `--quiet`: _Quiet output (none, exit code only)_
   - `-q`
-- `--output <mode>`: Output mode -- `text` (default), `json`, `yaml`
+- `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`_
   - `-o`
 
 ### Credential types
@@ -141,7 +141,10 @@ _Aliases:_ `show`, `v`
 
 # Exit codes
 
-| Code | Condition |
-|------|-----------|
-| `0`  | Success   |
-| `1`  | _TBD_     |
+| Code  | Condition |
+|-------|-----------|
+| `0`   | Success   |
+| `1`   | Requested secret was not found |
+| `11`  | Bad argument (e.g. invalid name) |
+| `12`  | Bad flags, such as missing a required flag or supplying a bad flag value |
+| `127` | Operation cancelled |
