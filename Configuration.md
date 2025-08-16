@@ -9,4 +9,11 @@ By default, configuration is stored at `$XDG_CONFIG_HOME/eyre/config.yaml`. This
 
 | Configuration Variable | Default Value | Allowed Values |
 |------------------------|---------------|----------------|
-| dataDir                | `$XDG_DATA_HOME/eyre` | Any valid path to a `config.yaml` file |
+| `dataDir`              | `$XDG_DATA_HOME/eyre` | Any valid directory where Eyre's data files will be stored |
+| `secrets.store`        | `file` | `file`, `secureFile`, `macKeychain`, `linuxPass`, `1password`, etc. |
+| `secrets.file...`      | - | Configuration for plaintext file storage |
+| `secrets.secureFile...` | - | Configuration for secure file storage |
+
+# About secret stores
+
+_TBD_
