@@ -5,6 +5,9 @@
 The general usage is:
 ```
 eyre [global flags]
+```
+or
+```
 eyre <command> [flags] [args]
 ```
 
@@ -47,7 +50,9 @@ The available types will depend on which features the binary was compiled with (
 
 Lists all or a subset of credentials managed by Eyre. In "text" mode, common values among all credentials (name, type, expiration) will be displayed, unless "extended" output is requested. In JSON or YAML output, all non-sensitive values will be printed.
 
-`list [flags]`
+```
+list [flags]
+```
 
 _Aliases:_ `ls`, `l`
 
@@ -66,14 +71,16 @@ _Aliases:_ `ls`, `l`
 
 Adds a new credential to be managed by Eyre.
 
-`add <name> [flags]`
+```
+add <name> [flags]
+```
 
 _Aliases:_ `a`
 
 - ❗`--type <type>`: _The new credential will be of the given type_
   - `-t <type>`
 - `--expires <timestamp>`: _The credential will be saved with the given expiration date/time, which must be in a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
-  - `-e <timestamp>`
+  - `-x <timestamp>`
 
 ### Type-dependent arguments
 
@@ -90,7 +97,9 @@ Also, a single flag can use the special `--` value, which will cause Eyre to rea
 
 Updates a credential that is managed by Eyre.
 
-`update <name> [flags]`
+```
+update <name> [flags]
+```
 
 _Aliases:_ `up`, `u`
 
@@ -101,7 +110,9 @@ _Aliases:_ `up`, `u`
 
 Renames the existing credential. Other values associated with it will be left unchanged.
 
-`rename <current name> <new name>`
+```
+rename <current name> <new name>
+```
 
 _Aliases:_ `ren`, `r`
 
@@ -109,7 +120,9 @@ _Aliases:_ `ren`, `r`
 
 Replaces the existing credential with new values. It operates identically to a [delete credential](#delete-credential), followed by an [add credential](#add-credential) with the same name. It is the functional complement of `rename`
 
-`replace <name> [flags]`
+```
+replace <name> [flags]
+```
 
 _Aliases:_ `repl`, `e`
 
@@ -121,7 +134,9 @@ _Aliases:_ `repl`, `e`
 
 Deletes the credential with the given name from Eyre. All secrets associated with the credential will be removed.
 
-`delete <name> [flags]`
+```
+delete <name> [flags]
+```
 
 _Aliases:_ `del`, `rm`, `d`
 
@@ -132,12 +147,16 @@ _Aliases:_ `del`, `rm`, `d`
 
 Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or YAML output mode, all values will be printed.
 
-`view <name> [flags]`
+```
+view <name> [flags]
+```
 
 _Aliases:_ `show`, `v`
 
 - `--show-secrets`: _Show full secret values (default for JSON & YAML output)_
+  - `-s`
 - `--mask-secrets`: _Mask full secret values (default for text output)_
+  - `-m`
 
 # Exit codes
 
