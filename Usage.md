@@ -8,6 +8,11 @@ eyre [global flags]
 eyre <command> [flags] [args]
 ```
 
+> [!IMPORTANT]
+> Arguments are required unless otherwise indicated. Flags are optional, except:
+> - ❗ items marked with an exclamation point are required
+> - ❓ items marked with a question mark are conditional, based on some other flag or argument
+
 # Commands
 
 ## Global/common flags and arguments
@@ -17,6 +22,8 @@ eyre <command> [flags] [args]
   - `-h`
 - `--help <command>`: Print help for the given command and exit
   - `-h <command>`
+- `--help --type <type>`: Print required and optional flags for the given type and exit
+  - `-h -t <type>`
 - `--list-types`: Lists the credential types supported by `eyre` and exit
 - `--verbose`: Verbose output (for debugging)
   - `-v`
@@ -37,21 +44,104 @@ The available types will depend on which features the binary was compiled with (
 - `d`: days
 
 ## List credentials
+
+Lists all or a subset of credentials managed by Eyre. In "text" mode, common values among all credentials (name, type, expiration) will be displayed, unless "extended" output is requested. In JSON or YAML output, all non-sensitive values will be printed.
+
 `list [flags]`
+
+_Aliases:_ `ls`, `l`
+
+- `--extended`: _Show extra columns in "text" mode -- created time, last rotated time_
+  - `-X`
 - `--type <type>`: _List credentials of the given type_
   - `-t <type>`
 - `--expired`: _List credentials that are expired_
   - `-x`
-- `--expire-in <duration>`: _List credentials that will expire within the given duration specification_
-
-_Aliases:_ `ls`, `l`
+- `--expires-in <duration>`: _List credentials that will expire within the given duration specification_
+  - `-i`
+- `--expires-before <timestamp>`: _List credentials that will expire before the given timestamp, which must be in a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
+  - `-b`
 
 ## Add credential
-`add <name> [flags]`
-- `--type <type>`: _The new credential will be of the given type_
-  - `-t <type>`
 
-### Type-dependent arguments
-- `--token`: _The token to save as the credential_
+Adds a new credential to be managed by Eyre.
+
+`add <name> [flags]`
 
 _Aliases:_ `a`
+
+- ❗`--type <type>`: _The new credential will be of the given type_
+  - `-t <type>`
+- `--expires <timestamp>`: _The credential will be saved with the given expiration date/time, which must be in a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
+  - `-e <timestamp>`
+
+### Type-dependent arguments
+
+These arguments are required or optional, depending on the type of the credential
+- `--token`: _The API token_
+- `--client`: _The client ID_
+- `--secret`: _The client secret_
+
+For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
+
+Also, a single flag can use the special `--` value, which will cause Eyre to read the value from standard input.
+
+## Update credential
+
+Updates a credential that is managed by Eyre.
+
+`update <name> [flags]`
+
+_Aliases:_ `up`, `u`
+
+> [!NOTE]
+> Update supports all the same flags as the [add credential](#add-credential) command, including type-specific flags. Any flags omitted (or input prompts skipped) will leave the existing value unchanged.
+
+## Rename credential
+
+Renames the existing credential. Other values associated with it will be left unchanged.
+
+`rename <current name> <new name>`
+
+_Aliases:_ `ren`, `r`
+
+## Replace credential
+
+Replaces the existing credential with new values. It operates identically to a [delete credential](#delete-credential), followed by an [add credential](#add-credential) with the same name. It is the functional complement of `rename`
+
+`replace <name> [flags]`
+
+_Aliases:_ `repl`, `e`
+
+> [!NOTE]
+> Replace behaves similarly to the `add` command, and supports all the same flags as the [add credential](#add-credential) command, including type-specific flags.
+> As with `add`, omitting any flags will cause Eyre to prompt for the value. Supplying the special `--` value for one of the flags will cause Eyre to read it from standard input.
+
+## Delete credential
+
+Deletes the credential with the given name from Eyre. All secrets associated with the credential will be removed.
+
+`delete <name> [flags]`
+
+_Aliases:_ `del`, `rm`, `d`
+
+- `--keep-secrets`: _Keep any secrets that are stored outside of Eyre_
+  - `-k`
+
+## View credential
+
+Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or YAML output mode, all values will be printed.
+
+`view <name> [flags]`
+
+_Aliases:_ `show`, `v`
+
+- `--show-secrets`: _Show full secret values (default for JSON & YAML output)_
+- `--mask-secrets`: _Mask full secret values (default for text output)_
+
+# Exit codes
+
+| Code | Condition |
+|------|-----------|
+| `0`  | Success   |
+| `1`  | _TBD_     |
