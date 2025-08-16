@@ -22,7 +22,7 @@ eyre <command> [flags] [args]
   - `-h`
 - `--help <command>`: Print help for the given command and exit
   - `-h <command>`
-- `--help --type <type>`: Print required and optional flags for the given type and exit
+- `--help --type <type>`: Print required and optional values for the given type and exit
   - `-h -t <type>`
 - `--list-types`: Lists the credential types supported by `eyre` and exit
 - `--verbose`: Verbose output (for debugging)
