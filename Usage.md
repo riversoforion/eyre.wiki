@@ -32,6 +32,8 @@ eyre <command> [flags] [args]
   - `-v`
 - `--quiet`: _Quiet output (none, exit code only)_
   - `-q`
+- `--config-path <file>`: _Alternate path to an [Eyre config file](Configuration)_
+  - `-c`
 - `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`_
   - `-o`
 
