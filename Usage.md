@@ -34,6 +34,7 @@ eyre <command> [flags] [args]
   - `-q`
 - `--config-path <file>`: _Alternate path to an [Eyre config file](Configuration)_
   - `-c`
+- `--[no-]color`: _Force color output on or off. In general, color support will be enabled automatically if the terminal supports it. This flag can be used to force one mode or the other._
 - `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`_
   - `-o`
 
