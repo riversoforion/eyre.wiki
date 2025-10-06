@@ -27,7 +27,6 @@ eyre <command> [flags] [args]
   - `-h <command>`
 - `--help --type <type>`: _Print required and optional values for the given type and exit_
   - `-h -t <type>`
-- `--list-types`: _Lists the credential types supported by `eyre` and exit_
 - `--verbose`: _Verbose output (for debugging)_
   - `-v`
 - `--quiet`: _Quiet output (none, exit code only)_
@@ -40,7 +39,7 @@ eyre <command> [flags] [args]
 
 ### Credential types
 
-The available types will depend on which features the binary was compiled with (or are dynamically included. Each type will define its own name.
+The available types will depend on which features the binary was compiled with (or are dynamically included. Each type will define its own name. Use the "[list types](#list-types)" command to discover which ones are available.
 
 ### Duration specifications
 `[amount][unit]`, where `[amount]` is an integer greater than 0, and `[unit]` is one of:
@@ -48,6 +47,16 @@ The available types will depend on which features the binary was compiled with (
 - `m`: minutes
 - `h`: hours
 - `d`: days
+
+## List types
+
+Lists the credential types that are available to Eyre.
+
+```
+list-types [flags]
+```
+
+_Aliases:_ `types`, `lt`
 
 ## List credentials
 
@@ -107,7 +116,7 @@ update <name> [flags]
 _Aliases:_ `up`, `u`
 
 > [!NOTE]
-> Update supports all the same flags as the [add credential](#add-credential) command, including type-specific flags. Any flags omitted (or input prompts skipped) will leave the existing value unchanged.
+> Update supports all the same flags as the "[add credential](#add-credential)" command, including type-specific flags. Any flags omitted (or input prompts skipped) will leave the existing value unchanged.
 
 ## Rename credential
 
@@ -148,7 +157,7 @@ _Aliases:_ `del`, `rm`, `d`
 
 ## View credential
 
-Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or YAML output mode, all values will be printed.
+Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or YAML output mode, all values will be printed, unless otherwise specified.
 
 ```
 view <name> [flags]
@@ -163,10 +172,10 @@ _Aliases:_ `show`, `v`
 
 # Exit codes
 
-| Code  | Condition |
-|-------|-----------|
-| `0`   | Success   |
-| `1`   | Requested secret was not found |
-| `11`  | Bad argument (e.g. invalid name) |
+| Code  | Condition                                                                |
+|-------|--------------------------------------------------------------------------|
+| `0`   | Success                                                                  |
+| `1`   | Requested secret was not found                                           |
+| `11`  | Bad argument (e.g. invalid name)                                         |
 | `12`  | Bad flags, such as missing a required flag or supplying a bad flag value |
-| `127` | Operation cancelled |
+| `127` | Operation cancelled                                                      |
