@@ -125,6 +125,22 @@ The supported and required arguments will depend on the credential type.
 
 For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
 
+## Rotate credential
+
+Generates a new credential using the old, and updates the credential store. The mechanism for generating the credential will depend on the type. Some types may also support removing the old credential.
+
+```
+rotate <name> [flags]
+```
+
+_Aliases:_ `o`
+
+### Type-dependent arguments
+
+The supported and required arguments will depend on the credential type.
+
+For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
+
 ## Update credential
 
 Updates a credential that is managed by Eyre.
@@ -189,6 +205,18 @@ _Aliases:_ `show`, `v`
   - `-s`
 - `--mask-secrets`: _Mask full secret values (default for text output)_
   - `-m`
+
+## Get credential value
+
+Retrieves one property of a credential in plain text. The primary use case for this command is to extract the credentials for use by scripts.
+
+```
+get <name> <property>
+```
+
+_Aliases:_ `g`
+
+_`<property>` is any property of the named credential._ Use the "[list type](#list-types)" or "[list](#list)" command to see which properties are available for the type of the given credential.
 
 # Exit codes
 
