@@ -48,7 +48,7 @@ The available types will depend on which features the binary was compiled with (
 - `h`: hours
 - `d`: days
 
-## List types
+## [List types](https://github.com/riversoforion/eyre/issues/19)
 
 Lists the credential types that are available to Eyre.
 
@@ -58,7 +58,7 @@ list-types [flags]
 
 _Aliases:_ `types`, `lt`
 
-## List credentials
+## [List credentials](https://github.com/riversoforion/eyre/issues/21)
 
 Lists all or a subset of credentials managed by Eyre. In "text" mode, common values among all credentials (name, type, expiration) will be displayed, unless "extended" output is requested. In JSON or YAML output, all non-sensitive values will be printed.
 
@@ -79,7 +79,7 @@ _Aliases:_ `ls`, `l`
 - `--expires-before <timestamp>`: _List credentials that will expire before the given timestamp, which must be in a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
   - `-b`
 
-## Add credential
+## [Add credential]((https://github.com/riversoforion/eyre/issues/3))
 
 Adds a new credential to be managed by Eyre.
 
@@ -106,7 +106,7 @@ For the sake of security, any of the flags can be omitted, and Eyre will prompt 
 
 Also, a single flag can use the special `--` value, which will cause Eyre to read the value from standard input.
 
-## Generate credential
+## [Generate credential](https://github.com/riversoforion/eyre/issues/20)
 
 Generates a new credential and adds it to the credential store. The mechanism for generating the credential will depend on the type. This command is only supported by some credential types.
 
@@ -125,7 +125,7 @@ The supported and required arguments will depend on the credential type.
 
 For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
 
-## Rotate credential
+## [Rotate credential](https://github.com/riversoforion/eyre/issues/22)
 
 Generates a new credential using the old, and updates the credential store. The mechanism for generating the credential will depend on the type. Some types may also support removing the old credential.
 
@@ -141,7 +141,7 @@ The supported and required arguments will depend on the credential type.
 
 For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
 
-## Update credential
+## [Update credential](https://github.com/riversoforion/eyre/issues/4)
 
 Updates a credential that is managed by Eyre.
 
@@ -154,7 +154,7 @@ _Aliases:_ `up`, `u`
 > [!NOTE]
 > Update supports all the same flags as the "[add credential](#add-credential)" command, including type-specific flags. Any flags omitted (or input prompts skipped) will leave the existing value unchanged.
 
-## Rename credential
+## [Rename credential](https://github.com/riversoforion/eyre/issues/23)
 
 Renames the existing credential. Other values associated with it will be left unchanged.
 
@@ -164,7 +164,7 @@ rename <current name> <new name>
 
 _Aliases:_ `ren`, `r`
 
-## Replace credential
+## [Replace credential](https://github.com/riversoforion/eyre/issues/24)
 
 Replaces the existing credential with new values. It operates identically to a [delete credential](#delete-credential), followed by an [add credential](#add-credential) with the same name. It is the functional complement of `rename`
 
@@ -178,7 +178,7 @@ _Aliases:_ `repl`, `e`
 > Replace behaves similarly to the `add` command, and supports all the same flags as the [add credential](#add-credential) command, including type-specific flags.
 > As with `add`, omitting any flags will cause Eyre to prompt for the value. Supplying the special `--` value for one of the flags will cause Eyre to read it from standard input.
 
-## Delete credential
+## [Delete credential](https://github.com/riversoforion/eyre/issues/5)
 
 Deletes the credential with the given name from Eyre. All secrets associated with the credential will be removed.
 
@@ -191,7 +191,7 @@ _Aliases:_ `del`, `rm`, `d`
 - `--keep-secrets`: _Keep any secrets that are stored outside of Eyre_
   - `-k`
 
-## View credential
+## [View credential](https://github.com/riversoforion/eyre/issues/6)
 
 Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or YAML output mode, all values will be printed, unless otherwise specified.
 
@@ -206,9 +206,10 @@ _Aliases:_ `show`, `v`
 - `--mask-secrets`: _Mask full secret values (default for text output)_
   - `-m`
 
-## Get credential value
+## [Get credential value](https://github.com/riversoforion/eyre/issues/25)
 
-Retrieves one property of a credential in plain text. The primary use case for this command is to extract the credentials for use by scripts.
+Retrieves one property of a credential in plain text. The primary use case for this command is to extract the credentials for use by scripts and in 
+environment variables.
 
 ```
 get <name> <property>
@@ -216,7 +217,8 @@ get <name> <property>
 
 _Aliases:_ `g`
 
-_`<property>` is any property of the named credential._ Use the "[list type](#list-types)" or "[list](#list)" command to see which properties are available for the type of the given credential.
+_`<property>` is any property of the named credential._ Use the "[list type](#list-types)" or "[list credentials](#list-credentials)" command to see which properties 
+are available for the type of the given credential.
 
 # Exit codes
 
