@@ -83,13 +83,13 @@ _Aliases:_ `ls`, `l`
     - `-t <type>`
 - `--expired`: _List credentials that are expired_
     - `-x`
-- `--expires-in <duration>`: _List credentials that will expire within the given duration specification_
+- `--expires-in <duration>`: _List credentials that will expire within the given [duration specification](#duration-specifications)_
     - `-i`
 - `--expires-before <timestamp>`: _List credentials that will expire before the given timestamp, which must be in
   a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
     - `-b`
 
-## [Add credential]((https://github.com/riversoforion/eyre/issues/3))
+## [Add credential](https://github.com/riversoforion/eyre/issues/3)
 
 Adds a new credential to be managed by Eyre.
 
@@ -104,6 +104,8 @@ _Aliases:_ `a`
 - `--expires <timestamp>`: _The credential will be saved with the given expiration date/time, which must be in
   a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
     - `-x <timestamp>`
+- `--expires-in <duration>`: _The credential will be saved with the expiration date/time set to the current time plus the given [duration](#duration-specifications)_
+    - `-i`
 
 ### Type-dependent arguments
 
