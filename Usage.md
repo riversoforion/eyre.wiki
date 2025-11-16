@@ -47,14 +47,19 @@ eyre <command> [flags] [args]
 The available types will depend on which features the binary was compiled with (or are dynamically included. Each type will define its own name. Use
 the "[list types](#list-types)" command to discover which ones are available.
 
+### Date/time specifications
+
+Date/time values should be specified in a
+[valid ISO-8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format. 
+
 ### Duration specifications
 
-`[amount][unit]`, where `[amount]` is an integer greater than 0, and `[unit]` is one of:
+Durations can be specified using either of the following syntaxes:
+- ISO-8601 Duration format, e.g. `P1DT2H3M4.058S`
+- An abbreviated "human-readable" string like "1d 4h 32m 9s"
 
-- `s`: seconds
-- `m`: minutes
-- `h`: hours
-- `d`: days
+See [`kotlin.time.Duration.parse](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/-companion/parse.html) and
+[`kotlin.time.Duration.toString](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/to-string.html) for more details.
 
 ## [List types](https://github.com/riversoforion/eyre/issues/19)
 
@@ -85,8 +90,7 @@ _Aliases:_ `ls`, `l`
     - `-x`
 - `--expires-in <duration>`: _List credentials that will expire within the given [duration specification](#duration-specifications)_
     - `-i`
-- `--expires-before <timestamp>`: _List credentials that will expire before the given timestamp, which must be in
-  a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
+- `--expires-before <timestamp>`: _List credentials that will expire before the given [date/time](#datetime-specifications)_
     - `-b`
 
 ## [Add credential](https://github.com/riversoforion/eyre/issues/3)
@@ -101,10 +105,10 @@ _Aliases:_ `a`
 
 - ❗`--type <type>`: _The new credential will be of the given type_
     - `-t <type>`
-- `--expires <timestamp>`: _The credential will be saved with the given expiration date/time, which must be in
-  a [parseable ISO 8601](https://kotlinlang.org/api/kotlinx-datetime/kotlinx-datetime/kotlinx.datetime/-local-date-time/-formats/-i-s-o.html) format_
+- `--expires <timestamp>`: _The credential will be saved with the given expiration [date/time](#datetime-specifications)_
     - `-x <timestamp>`
-- `--expires-in <duration>`: _The credential will be saved with the expiration date/time set to the current time plus the given [duration](#duration-specifications)_
+- `--expires-in <duration>`: _The credential will be saved with the expiration date/time set to the current time plus the given
+  [duration](#duration-specifications)_
     - `-i`
 
 ### Type-dependent arguments
