@@ -58,8 +58,8 @@ Durations can be specified using either of the following syntaxes:
 - ISO-8601 Duration format, e.g. `P1DT2H3M4.058S`
 - An abbreviated "human-readable" string like "1d 4h 32m 9s"
 
-See [`kotlin.time.Duration.parse](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/-companion/parse.html) and
-[`kotlin.time.Duration.toString](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/to-string.html) for more details.
+See [`kotlin.time.Duration.parse`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/-companion/parse.html) and
+[`kotlin.time.Duration.toString`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/to-string.html) for more details.
 
 ## [List types](https://github.com/riversoforion/eyre/issues/19)
 
