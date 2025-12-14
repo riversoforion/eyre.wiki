@@ -39,8 +39,6 @@ eyre <command> [flags] [args]
     - `-c`
 - `--[no-]color`: _Force color output on or off. In general, color support will be enabled automatically if the terminal supports it. This flag can be used to
   force one mode or the other._
-- `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`_
-    - `-o`
 
 ### Credential types
 
@@ -73,8 +71,8 @@ _Aliases:_ `types`, `lt`
 
 ## [List credentials](https://github.com/riversoforion/eyre/issues/21)
 
-Lists all or a subset of credentials managed by Eyre. In "text" mode, common values among all credentials (name, type, expiration) will be displayed, unless "
-extended" output is requested. In JSON or YAML output, all non-sensitive values will be printed.
+Lists all or a subset of credentials managed by Eyre. In "text" mode, common values among all credentials (name, type, expiration) will be displayed, unless 
+"extended" output is requested. In JSON or YAML output, all non-sensitive values will be printed.
 
 ```
 list [flags]
@@ -92,6 +90,11 @@ _Aliases:_ `ls`, `l`
     - `-i`
 - `--expires-before <timestamp>`: _List credentials that will expire before the given [date/time](#datetime-specifications)_
     - `-b`
+- `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`
+  - `-o <mode>`
+  - `--as-text` _(equivalent to `-o text`)_
+  - `--as-json` _(equivalent to `-o json`)_
+  - `--as-yaml` _(equivalent to `-o yaml`)_
 
 ## [Add credential](https://github.com/riversoforion/eyre/issues/3)
 
@@ -105,6 +108,9 @@ _Aliases:_ `a`
 
 - ❗`--type <type>`: _The new credential will be of the given type_
     - `-t <type>`
+- `--from-json <json>`: Read the credential values from a JSON object supplied as a string. If the value is omitted, it will be read from standard input. See
+  details below. If this flag is supplied, no other flags for credential values should be given.
+  - `-j <json>`
 - `--expires <timestamp>`: _The credential will be saved with the given expiration [date/time](#datetime-specifications)_
     - `-x <timestamp>`
 - `--expires-in <duration>`: _The credential will be saved with the expiration date/time set to the current time plus the given
@@ -122,44 +128,11 @@ These arguments are required or optional, depending on the type of the credentia
 
 For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
 
-Also, a single flag can use the special `--` value, which will cause Eyre to read the value from standard input.
+### JSON input
 
-## [Generate credential](https://github.com/riversoforion/eyre/issues/20)
-
-Generates a new credential and adds it to the credential store. The mechanism for generating the credential will depend on the type. This command is only
-supported by some credential types.
-
-```
-generate <name> [flags]
-```
-
-_Aliases:_ `gen`, `g`
-
-- ❗`--type <type>`: _The new credential will be of the given type_
-    - `-t <type>`
-
-### Type-dependent arguments
-
-The supported and required arguments will depend on the credential type.
-
-For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
-
-## [Rotate credential](https://github.com/riversoforion/eyre/issues/22)
-
-Generates a new credential using the old, and updates the credential store. The mechanism for generating the credential will depend on the type. Some types may
-also support removing the old credential.
-
-```
-rotate <name> [flags]
-```
-
-_Aliases:_ `o`
-
-### Type-dependent arguments
-
-The supported and required arguments will depend on the credential type.
-
-For the sake of security, any of the flags can be omitted, and Eyre will prompt for the necessary information. Values entered as input will be hidden/masked.
+To facilitate command pipelines and scripting, Eyre supports reading credential values from a JSON object. The object should contain key/value pairs
+corresponding to the required and optional values for the given credential type. Any attributes that contain a `-` in their name should be converted to
+lower_snake_case.
 
 ## [Update credential](https://github.com/riversoforion/eyre/issues/4)
 
@@ -218,7 +191,8 @@ _Aliases:_ `del`, `rm`, `d`
 ## [View credential](https://github.com/riversoforion/eyre/issues/6)
 
 Show the details of the named credential. In "text" output mode, any values that are considered sensitive will be masked, unless otherwise specified. In JSON or
-YAML output mode, all values will be printed, unless otherwise specified.
+YAML output mode, all values will be printed, unless otherwise specified. In the HTTP header output modes, only the credentials will be printed, formatted
+appropriately for use as an `Authorization` header.
 
 ```
 view <name> [flags]
@@ -230,6 +204,14 @@ _Aliases:_ `show`, `v`
     - `-s`
 - `--mask-secrets`: _Mask full secret values (default for text output)_
     - `-m`
+- `--output <mode>`: _Output mode -- `text` (default), `json`, `yaml`, `auth-header`, `bearer`_. The `auth-header` and `bearer` modes are intended for
+  extracting token values for use as the `Authorization` header in HTTP requests (standard username/password or bearer token, respectively).
+  - `-o <mode>`
+  - `--as-text` _(equivalent to `-o text`)_
+  - `--as-json` _(equivalent to `-o json`)_
+  - `--as-yaml` _(equivalent to `-o yaml`)_
+  - `--as-auth-header` _(equivalent to `-o auth-header`)_
+  - `--as-bearer` _(equivalent to `-o bearer`)_
 
 ## [Get credential value](https://github.com/riversoforion/eyre/issues/25)
 
